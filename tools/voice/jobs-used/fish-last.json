@@ -1,0 +1,21 @@
+{
+ "out": "takes/new",
+ "tag": "m",
+ "n": 8,
+ "seed": 932,
+ "say": {
+  "base_last": "[warm, hoarse, voice trembling with relief, fast] Almost there, [emphasis] engine's running."
+ },
+ "ref": [
+  "ref/voice-a.wav",
+  "takes/base_found.a102.wav"
+ ],
+ "ref_text": [
+  "Okay. Okay, listen to me. I've known that boy since the day he was born. He's stubborn, he's funny, he never stops talking! So if it's quiet out there... that's not like him. I'm fine. I'm fine. Just find him, please. And call me the second you see anything!",
+  "You found him? Get him home. Don't stop."
+ ],
+ "max": 300,
+ "temp": 0.8,
+ "top_p": 0.85,
+ "top_k": 50
+}

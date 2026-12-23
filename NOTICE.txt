@@ -1,0 +1,5 @@
+This model is licensed under the Fish Audio Research License, Copyright © 39 AI, INC. All Rights Reserved.
+
+What this covers here: tools/voice/serve_fish.py. It runs Fish Audio S2-Pro and changes parts of Fish Audio's own inference code: it makes several takes of the same text at once, and handles attention differently for one new token at a time. The model itself is not in this repository. The licence is in licences/fish-audio-research-license.md and is for research and non-commercial use only.
+
+The spoken lines in public/assets/audio and tools/voice were made with that model. Built with Fish Audio.

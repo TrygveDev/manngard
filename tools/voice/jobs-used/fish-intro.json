@@ -1,0 +1,21 @@
+{
+ "out": "takes/new",
+ "tag": "a",
+ "n": 8,
+ "seed": 797,
+ "say": {
+  "base_intro": "[warm, hoarse voice] This is Base. You're the [emphasis] search and rescue team. [inhale] [worried, voice catching] There's a [emphasis] boy lost in that forest! [soft, affectionate] Eever... eight years old. [inhale] [pleading, volume up] Go [emphasis] find him!",
+  "base_fog": "[alarmed, volume up] [emphasis] Heavy fog coming in! [inhale] [soft, caring] Stay close.",
+  "base_found": "[gasping, overjoyed] You [emphasis] found him? [inhale] [voice breaking with relief] Get him [emphasis] home. [urgent, volume up] [emphasis] Don't stop!"
+ },
+ "ref": [
+  "ref/voice-a.wav"
+ ],
+ "ref_text": [
+  "Okay. Okay, listen to me. I've known that boy since the day he was born. He's stubborn, he's funny, he never stops talking! So if it's quiet out there... that's not like him. I'm fine. I'm fine. Just find him, please. And call me the second you see anything!"
+ ],
+ "max": 380,
+ "temp": 0.85,
+ "top_p": 0.85,
+ "top_k": 50
+}

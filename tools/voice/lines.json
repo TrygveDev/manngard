@@ -1,0 +1,63 @@
+{
+ "_": "Every spoken text. '|' is where the caption changes. 'pause' is the silence in seconds after each phrase (last one left out). The caption is word for word what is said.",
+ "base_check": {
+  "cap": "Radio check.|Say his name."
+ },
+ "base_clear": {
+  "cap": "Loud and clear."
+ },
+ "base_intro": {
+  "cap": "This is Base.|You're the search and rescue team.|There's a boy lost in that forest.|Iver, eight years old.|Go find him."
+ },
+ "base_fog": {
+  "cap": "Heavy fog coming in.|Stay close."
+ },
+ "base_4": {
+  "cap": "Come back to the car.|We have him.|One at a time."
+ },
+ "base_found": {
+  "cap": "You found him?|Get him home.|Don't stop."
+ },
+ "base_way": {
+  "cap": "I see your light.|Follow the horn."
+ },
+ "base_last": {
+  "cap": "Almost there.|Engine's running."
+ },
+ "kid_hello": {
+  "cap": "Hello?"
+ },
+ "kid_here": {
+  "cap": "I'm over here."
+ },
+ "kid_come": {
+  "cap": "Can you come and get me?"
+ },
+ "kid_cold": {
+  "cap": "I'm cold."
+ },
+ "kid_stop": {
+  "cap": "Why did you stop calling?"
+ },
+ "kid_mum": {
+  "cap": "Mum?"
+ },
+ "kid_light": {
+  "cap": "Turn off the light.|Please.",
+  "pause": [
+   0.6
+  ]
+ },
+ "kid_just": {
+  "cap": "Is it just you?"
+ },
+ "kid_name": {
+  "cap": "Say my name again."
+ },
+ "kid_real": {
+  "cap": "Don't talk.|It's listening.",
+  "pause": [
+   0.55
+  ]
+ }
+}

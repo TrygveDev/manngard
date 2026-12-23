@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MANNGARD</title>
+<meta name="description" content="A horror game for you and your friends. Up to six of you, in the browser, with voice."><meta name="theme-color" content="#070a0a">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<!-- The card a chat app shows for the link. New picture: raise the number after v=, the apps keep the old one. -->
+<meta property="og:type" content="website"><meta property="og:site_name" content="MANNGARD">
+<meta property="og:title" content="A horror game for you and your friends"><meta property="og:description" content="Up to six of you, in the browser, with voice. Iver, eight, has been gone for three nights. You only hear each other up close.">
+<meta property="og:image" content="https://manngard.trygve.dev/og.jpg?v=1"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A dark forest in fog. Red and white tape round a tree, and a weak light a long way in.">
+<meta name="twitter:card" content="summary_large_image"></head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><p id="obj"></p><p id="prompt"></p><p id="sub"></p><div id="mic" aria-hidden="true"><i class="ring"></i><i class="wave"></i><i class="dot"></i><svg viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM6 11.500a6 6 0 0 0 12 0M12 17.500V21"/><path class="cut" d="M4 3l16 18"/></svg></div></div>
+<p id="skip">Any key to skip</p>
+<div id="paper"><canvas id="sheet"></canvas><p>Click or press E to put it back</p></div>
+<div id="card"><div></div></div>
+<main id="menu" data-step="home">
+  <div id="stage">
+    <header class="on-home"><h1 class="retro">MANNGARD</h1><p id="tag">Iver Holm, eight years old, has been gone for three nights. When you call his name, something answers.</p></header>
+    <div class="on-mic" id="say"><p id="saylead"></p><p id="iver" aria-hidden="true"><b>I</b><b>V</b><b>E</b><b>R</b></p><p id="heard" role="status"></p></div>
+    <section class="on-line paper" id="signin" aria-label="Sign-in sheet"><header><h2>Search party</h2><p>Night 3</p><p>Code <b id="sheetcode"></b></p></header>
+      <table><thead><tr><th>Name</th><th>In</th><th>Radio</th><th>Volume</th><th>Out</th></tr></thead><tbody id="rows"></tbody></table></section>
+  </div>
+  <div id="panel">
+    <form class="on-home" id="f" autocomplete="off">
+      <label>Your name<input id="name" maxlength="16" placeholder="As it should appear on the sign-in sheet"></label>
+      <button id="host" type="button" class="main">Start a search party</button>
+      <div class="join"><label>Party code<input id="code" maxlength="6" placeholder="Four letters" spellcheck="false"></label><button id="join" type="button" class="q">Join</button></div>
+      <button id="own" type="button" class="link" hidden>Start my own party instead</button>
+      <label>Graphics<select id="q"><option value="low">Low, for laptops</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra, 4K textures</option></select></label>
+    </form>
+    <section class="on-mic" id="mic-ui" aria-live="polite"></section>
+    <section class="on-line" id="line-ui">
+      <div id="invite"><p class="lab">Party code</p><p id="bigcode"></p><button id="copylink" type="button" class="q">Copy invite link</button></div>
+      <p id="linehint"></p>
+      <button id="go" type="button" class="main">Walk in</button>
+      <div id="how"><p>Follow the red and white tape. Find the five things he dropped.</p><p>Lost? Shout his name or press Q, then stand still.</p><p>Three knocks is him. A voice is not.</p></div>
+      <div id="mymic"><i class="lv"></i><span id="mymicname"></span><button id="micchange" type="button" class="link"></button></div>
+      <dl><dt>Walk</dt><dd>W A S D</dd><dt>Run</dt><dd>Shift</dd><dt>Flashlight</dt><dd>F</dd><dt>Pick up, help</dt><dd>E</dd><dt>Whistle</dt><dd>Q</dd><dt>What to do</dt><dd>Hold Tab</dd><dt>Crouch</dt><dd>C (tap or hold)</dd><dt>Mute yourself</dt><dd>M</dd></dl>
+      <button id="leave" type="button" class="link">Leave the party</button>
+    </section>
+    <section class="on-phone" id="phone-ui"><h2>You need a computer for this</h2><p>The forest takes a keyboard, a mouse and headphones. Send yourself the link and open it there.</p><button id="phonelink" type="button" class="main">Copy the link</button></section>
+  </div>
+  <p id="load" role="status"></p>
+  <p class="on-home" id="made"><span>Built with Fish Audio</span><a href="CREDITS.txt" target="_blank" rel="noopener">Credits</a></p>
+</main>
+<label id="volbar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18.200 6.600a7.700 7.700 0 0 1 0 10.800"/></svg><input id="vol0" type="range" min="0" max="1" step=".01" value=".75" aria-label="Volume"></label>
+<div id="sign" aria-hidden="true"><b></b><span></span></div>
+<section id="pause"><h2>Paused</h2><p>The forest isn't.</p><div class="row"><button id="resume">Back to the search</button><button id="copy" class="q">Copy invite link</button></div>
+  <div id="pmic"><label>Microphone<select id="pdev"></select></label><i class="lv"></i><button id="pon" class="q" type="button">Turn on my microphone</button><div id="pmsg" role="status"></div></div>
+  <label>Volume<input id="vol" type="range" min="0" max="1" step=".01" value=".75"></label><label hidden>Music<input id="mvol" type="range" min="0" max="1" step=".01" value=".8"></label><label>All voices<input id="vvol" type="range" min="0" max="2" step=".01" value="1"></label><div id="pvoices"></div><label>Mouse<input id="sens" type="range" min=".2" max="2.5" step=".01" value="1"></label>
+  <dl><dt>Walk</dt><dd>W A S D</dd><dt>Run</dt><dd>Shift</dd><dt>Crouch</dt><dd>C (tap or hold)</dd><dt>Flashlight</dt><dd>F</dd><dt>Pick up, help</dt><dd>E</dd><dt>Whistle</dt><dd>Q</dd><dt>What to do</dt><dd>Hold Tab</dd><dt>Mute yourself</dt><dd>M</dd></dl></section>
+<script type="module" src="/src/main.js"></script>
+</body></html>

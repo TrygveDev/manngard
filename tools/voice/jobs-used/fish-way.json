@@ -1,0 +1,24 @@
+{
+ "out": "takes/new",
+ "tag": "q",
+ "n": 8,
+ "seed": 912,
+ "say": {
+  "base_check": "[warm, practical, natural conversational voice] Radio check. Say his [emphasis] name.",
+  "base_clear": "[warm, a small smile] Loud and [emphasis] clear.",
+  "base_way": "[breath of relief, soft, hoarse] I [emphasis] see your light. [firm, warm] Follow the horn.",
+  "base_last": "[close to crying with relief, out of breath, fast] Almost there! [volume up, urging] Engine's [emphasis] running!"
+ },
+ "ref": [
+  "ref/voice-a.wav",
+  "takes/base_intro.a03.wav"
+ ],
+ "ref_text": [
+  "Okay. Okay, listen to me. I've known that boy since the day he was born. He's stubborn, he's funny, he never stops talking! So if it's quiet out there... that's not like him. I'm fine. I'm fine. Just find him, please. And call me the second you see anything!",
+  "This is Base. You're the search and rescue team. There's a boy lost in that forest! Eever... eight years old. Go find him!"
+ ],
+ "max": 380,
+ "temp": 0.8,
+ "top_p": 0.85,
+ "top_k": 50
+}

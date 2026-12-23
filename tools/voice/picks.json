@@ -1,0 +1,25 @@
+{
+ "kid_hello": "takes/kid_hello.c0_06.wav",
+ "kid_here": "takes/kid_here.c0_05.wav",
+ "kid_come": "takes/kid_come.u03.wav",
+ "kid_cold": "takes/kid_cold.c0_01.wav",
+ "kid_stop": "takes/kid_stop.c0_01.wav",
+ "kid_mum": "takes/kid_mum.c0_05.wav",
+ "kid_light": "takes/kid_light.c0_06.wav",
+ "kid_just": "takes/kid_just.c0_01.wav",
+ "kid_name": "takes/kid_name.u05.wav",
+ "kid_real": "takes/kid_real.n13.wav",
+ "base_check": "takes/base_check.p05.wav",
+ "base_clear": "takes/base_clear.p05.wav",
+ "base_intro": {
+  "take": "takes/base_intro.a03.wav",
+  "phrase": 3,
+  "from": "takes/base_intro.a02.wav",
+  "speed": 1.0
+ },
+ "base_fog": "takes/base_fog.a103.wav",
+ "base_4": "takes/base_4.s06.wav",
+ "base_found": "takes/base_found.a102.wav",
+ "base_way": "takes/base_way.q05.wav",
+ "base_last": "takes/base_last.m06.wav"
+}

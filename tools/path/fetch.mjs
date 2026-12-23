@@ -1,0 +1,4 @@
+// The CC0 props the scenes use, from Poly Haven. usage: node fetch.mjs <folder>
+import fs from 'node:fs'; import path from 'node:path'; const out = process.argv[2], H = { headers: { 'User-Agent': 'asset-fetch-script/1.0' } }, jobs = [];
+for (const m of ['modified_thermos', 'garden_gloves_01', 'rubber_boots', 'vintage_radio_transceiver', 'wooden_spoon', 'plastic_monobloc_chair_01', 'clipboard']) { const f = await (await fetch('https://api.polyhaven.com/files/' + m, H)).json(), g = f.gltf['1k'].gltf; jobs.push([g.url, `${m}/${m}.gltf`]); for (const [k, v] of Object.entries(g.include)) jobs.push([v.url, `${m}/${k}`]); }
+await Promise.all(jobs.map(async ([u, f]) => { const p = path.join(out, f); if (fs.existsSync(p)) return; const r = await fetch(u, H); if (!r.ok) return console.log('FAIL', r.status, u); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, Buffer.from(await r.arrayBuffer())); })); console.log(jobs.length, 'files');

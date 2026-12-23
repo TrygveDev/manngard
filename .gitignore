@@ -1,0 +1,9 @@
+node_modules
+dist
+screenshots
+__pycache__
+*.log
+.env*
+.dev.vars
+.wrangler
+jwt.txt
